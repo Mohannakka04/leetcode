@@ -1,18 +1,12 @@
 class Solution {
     public String replaceDigits(String s) {
-        String str = "";
         int n = s.length();
-        for(int i=0;i<n;i++)
+        char[] ch = s.toCharArray();
+        for(int i=1;i<n;i+=2)
         {
-            if(i%2==0)
-            {
-                str += s.charAt(i);
-            }
-            else{
-                int x = Character.getNumericValue(s.charAt(i));
-                str += (char) (s.charAt(i-1) + x);
-            }
+            int shift = ch[i] - '0';
+            ch[i] = (char) (ch[i-1] + shift);
         }
-        return str;
+        return new String(ch);
     }
 }
